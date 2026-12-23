@@ -25,6 +25,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.graphics.Color
 import androidx.core.view.WindowCompat
 import com.lastwave.app.data.repository.ThemeUiState
 
@@ -68,7 +69,37 @@ fun LastWaveTheme(
     // Monet on S+), so the UI, widgets and notification agree. Not animated: the
     // scheme is a static local, so each animation frame recomposed the whole app
     // and froze the full player opening on a new song for ~0.5 s.
-    val activeColorScheme = if (isDark) themeState.darkColorScheme else themeState.lightColorScheme
+    val baseColorScheme = if (isDark) themeState.darkColorScheme else themeState.lightColorScheme
+    // Oracle Red Bull Racing-inspired palette: midnight navy surfaces, restrained
+    // racing-red primary, and cool blue/gold accents. Playback artwork still owns
+    // the full-player palette; this themes the app chrome.
+    val activeColorScheme = baseColorScheme.copy(
+        primary = if (isDark) Color(0xFFFF6548) else Color(0xFFB72D1D),
+        onPrimary = Color.White,
+        primaryContainer = if (isDark) Color(0xFF65251B) else Color(0xFFFFDAD2),
+        onPrimaryContainer = if (isDark) Color(0xFFFFDAD2) else Color(0xFF410900),
+        secondary = if (isDark) Color(0xFF9ABEF0) else Color(0xFF285487),
+        onSecondary = if (isDark) Color(0xFF102746) else Color.White,
+        secondaryContainer = if (isDark) Color(0xFF1C385D) else Color(0xFFD8E6FF),
+        onSecondaryContainer = if (isDark) Color(0xFFD8E6FF) else Color(0xFF0A2749),
+        tertiary = if (isDark) Color(0xFFFFC45C) else Color(0xFF795000),
+        onTertiary = if (isDark) Color(0xFF382500) else Color.White,
+        tertiaryContainer = if (isDark) Color(0xFF563B00) else Color(0xFFFFE1A6),
+        onTertiaryContainer = if (isDark) Color(0xFFFFE1A6) else Color(0xFF261900),
+        background = if (isDark) Color(0xFF071426) else Color(0xFFF4F7FC),
+        onBackground = if (isDark) Color(0xFFEAF0FA) else Color(0xFF101C2C),
+        surface = if (isDark) Color(0xFF0A1B31) else Color(0xFFF4F7FC),
+        onSurface = if (isDark) Color(0xFFEAF0FA) else Color(0xFF101C2C),
+        surfaceVariant = if (isDark) Color(0xFF26384F) else Color(0xFFE3EAF4),
+        onSurfaceVariant = if (isDark) Color(0xFFB9C7DA) else Color(0xFF46566D),
+        surfaceContainerLowest = if (isDark) Color(0xFF050F1E) else Color(0xFFFFFFFF),
+        surfaceContainerLow = if (isDark) Color(0xFF0B1B30) else Color(0xFFEEF2F8),
+        surfaceContainer = if (isDark) Color(0xFF11233B) else Color(0xFFE9EEF6),
+        surfaceContainerHigh = if (isDark) Color(0xFF1A2D47) else Color(0xFFE3EAF4),
+        surfaceContainerHighest = if (isDark) Color(0xFF243852) else Color(0xFFDCE5F1),
+        outline = if (isDark) Color(0xFF71839C) else Color(0xFF77869B),
+        outlineVariant = if (isDark) Color(0xFF3B4D65) else Color(0xFFC6D1E0),
+    )
 
     // A screen that paints its own surface (the full player) can state what its bar
     // icons need; this theme is still the one place that writes the window, so a
