@@ -298,8 +298,12 @@ jobs:
     name: Build Release APK
     needs: pr-covered
     if: ${{ !cancelled() && needs.pr-covered.outputs.covered != 'true' }}
-    runs-on: ${{ vars.USE_BLACKSMITH != 'false' && 'blacksmith-32vcpu-ubuntu-2404' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+      GRADLE_MAX_WORKERS: 4
+      GRADLE_HEAP: -Xmx6g
+      KOTLIN_HEAP: -Xmx3g
       SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       ADDON_CLIENT_SECRET: ${{ secrets.ADDON_CLIENT_SECRET }}
