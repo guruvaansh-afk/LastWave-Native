@@ -145,13 +145,31 @@ internal fun HeaderRow(
     displayUsername: String,
     viewModel: HomeViewModel,
 ) {
+    val context = LocalContext.current
+    var verstappenTapCount by remember { mutableStateOf(0) }
+
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Surface(
-            modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp),
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .padding(end = 8.dp)
+                .combinedClickable(
+                    onClick = {
+                        verstappenTapCount += 1
+                        if (verstappenTapCount == 4) {
+                            android.widget.Toast.makeText(
+                                context,
+                                "MAX VERSTAPPEN  •  4× WORLD CHAMPION",
+                                android.widget.Toast.LENGTH_LONG,
+                            ).show()
+                            verstappenTapCount = 0
+                        }
+                    },
+                ),
             shape = BadgePillShape,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
