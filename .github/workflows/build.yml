@@ -45,7 +45,7 @@ jobs:
   pr-covered:
     name: Check for an open PR run
     if: ${{ github.event_name == 'push' && github.ref_name != 'main' && github.ref_name != 'master' }}
-    runs-on: ${{ vars.USE_BLACKSMITH != 'false' && 'blacksmith-2vcpu-ubuntu-2404' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: read
